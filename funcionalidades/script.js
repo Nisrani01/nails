@@ -1,4 +1,33 @@
 (() => {
+  // Personalize back links when opened from a specific client's exclusive portfolio
+  const clientMap = {
+    emili: { name: 'Emili Gleice', path: '../emili-gleice/index.html' },
+    andressa: { name: 'Andressa Conceição', path: '../andressa-conceicao/index.html' },
+    hanni: { name: 'Hanni Beauty', path: '../hanni-beauty/index.html' }
+  };
+  const clienteKey = new URLSearchParams(window.location.search).get('cliente');
+  if (clienteKey && clientMap[clienteKey]) {
+    const info = clientMap[clienteKey];
+    const backLink = document.getElementById('backToPortfolio');
+    const tierCta = document.getElementById('tierEssencialCta');
+    const footerLinks = document.getElementById('funcFooterLinks');
+    const footerText = document.getElementById('funcFooterText');
+    if (backLink) {
+      backLink.href = info.path;
+      backLink.textContent = `← Voltar aos 3 Estilos de ${info.name}`;
+    }
+    if (tierCta) {
+      tierCta.href = info.path;
+      tierCta.textContent = `Ver os 3 Estilos de ${info.name} →`;
+    }
+    if (footerText) {
+      footerText.innerHTML = `<strong>NFCS Dev</strong> — Demonstração exclusiva para <strong>${info.name}</strong>`;
+    }
+    if (footerLinks) {
+      footerLinks.innerHTML = `<a href="${info.path}">Voltar aos 3 Estilos de ${info.name}</a>`;
+    }
+  }
+
   const days = ['Hoje', 'Amanhã', 'Sexta', 'Sábado'];
   const baseSlots = ['09:00', '10:30', '13:30', '15:00', '16:30', '18:00', '19:30'];
 
