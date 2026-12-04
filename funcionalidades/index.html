@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funcionalidades &amp; Agendamento Integrado — Demonstração NFCS Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="../index.html" class="back-link">← Voltar aos 3 Sites</a>
+      <span class="brand-pill">NFCS DEV • SOLUÇÕES PARA NAIL DESIGNERS</span>
+      <a href="#simulador" class="btn-mini">Testar Agendamento Live</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="kicker">MUITO ALÉM DE UM SITE BONITO</span>
+        <h1>Um site que <em>agenda sozinho</em>, reduz faltas e organiza sua rotina</h1>
+        <p class="hero-lead">
+          Veja na prática o que podemos integrar ao site da sua marca: agenda online em tempo real, sinal via Pix para evitar desistências, lembrete automático no WhatsApp e painel de controle no celular.
+        </p>
+        <div class="hero-badges">
+          <span>🗓️ Agenda Integrada 24h</span>
+          <span>💸 Sinal Pix Anti-Faltas</span>
+          <span>📲 Confirmação no WhatsApp</span>
+          <span>🔁 Lembrete de Manutenção</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Interactive Booking Simulator -->
+    <section class="section" id="simulador">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">TESTE AO VIVO AGORA</span>
+          <h2>Simulador de <em>Agendamento Integrado</em></h2>
+          <p>Faça um agendamento de teste abaixo como se fosse uma cliente — o horário escolhido é bloqueado na hora e aparece automaticamente no <strong>Painel da Profissional</strong> ao lado.</p>
+        </div>
+
+        <div class="workspace-grid">
+          <!-- Client Side -->
+          <div class="panel client-panel">
+            <div class="panel-header">
+              <span class="panel-tag">VISÃO DA CLIENTE</span>
+              <h3>Agendar Horário Online</h3>
+            </div>
+
+            <div class="step-block">
+              <label class="label">1. Escolha o serviço</label>
+              <div class="service-options" id="serviceOptions">
+                <button type="button" class="svc-btn active" data-name="Alongamento em Gel" data-price="150" data-duration="2h00">
+                  <strong>Alongamento em Gel</strong>
+                  <span>R$ 150 • 2h00</span>
+                </button>
+                <button type="button" class="svc-btn" data-name="Postiça Realista" data-price="95" data-duration="1h30">
+                  <strong>Postiça Realista</strong>
+                  <span>R$ 95 • 1h30</span>
+                </button>
+                <button type="button" class="svc-btn" data-name="Manutenção / Retorno" data-price="100" data-duration="1h30">
+                  <strong>Manutenção / Retorno</strong>
+                  <span>R$ 100 • 1h30</span>
+                </button>
+                <button type="button" class="svc-btn" data-name="Design de Sobrancelhas" data-price="45" data-duration="40min">
+                  <strong>Design de Sobrancelhas</strong>
+                  <span>R$ 45 • 40min</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="step-block">
+              <label class="label">2. Escolha o dia e horário livre</label>
+              <div class="day-pills" id="dayPills"></div>
+              <div class="time-grid" id="timeGrid"></div>
+            </div>
+
+            <div class="step-block">
+              <label class="label">3. Dados rápidos da cliente</label>
+              <div class="inputs-2">
+                <input type="text" id="demoClientName" placeholder="Nome da cliente (ex.: Júlia)" value="Júlia Santos" />
+                <input type="text" id="demoClientPhone" placeholder="WhatsApp (ex.: 71 99999-0000)" value="(71) 99812-4420" />
+              </div>
+            </div>
+
+            <div class="pix-box">
+              <label class="pix-toggle">
+                <input type="checkbox" id="requirePix" checked />
+                <span>Ativar <strong>Sinal Pix de 30%</strong> para confirmar a vaga (evita faltas)</span>
+              </label>
+              <div class="pix-summary" id="pixSummary"></div>
+            </div>
+
+            <button type="button" class="btn-primary btn-full" id="confirmBookingBtn">
+              Confirmar Agendamento de Teste →
+            </button>
+
+            <div class="booking-toast hidden" id="bookingToast"></div>
+          </div>
+
+          <!-- Professional Side -->
+          <div class="panel admin-panel">
+            <div class="panel-header">
+              <span class="panel-tag admin">VISÃO DA PROFISSIONAL (PAINEL)</span>
+              <h3>Sua Agenda em Tempo Real</h3>
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi">
+                <span class="kpi-label">Agendamentos</span>
+                <strong id="kpiCount">0</strong>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Previsto (dia)</span>
+                <strong id="kpiRevenue">R$ 0</strong>
+              </div>
+              <div class="kpi">
+                <span class="kpi-label">Sinais Pix</span>
+                <strong id="kpiPix">R$ 0</strong>
+              </div>
+            </div>
+
+            <div class="agenda-list" id="agendaList"></div>
+
+            <!-- WhatsApp Automation Preview -->
+            <div class="wa-preview">
+              <div class="wa-header">
+                <span class="wa-dot"></span>
+                <strong>Automação WhatsApp (Confirmação + Lembrete 24h)</strong>
+              </div>
+              <div class="wa-bubble" id="waBubble"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Pro Interactive Modules (Retorno, Fidelidade & Cupons, Cursos) -->
+    <section class="section section-alt" id="studio-pro-demos">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">DEMONSTRAÇÃO STUDIO PRO</span>
+          <h2>Teste também <em>Retorno, Fidelidade e Cursos</em> ao vivo</h2>
+          <p>Clique nas abas abaixo para demonstrar às profissionais como o site continua trazendo clientes de volta e vendendo vagas de cursos automaticamente.</p>
+        </div>
+
+        <div class="pro-tabs" role="tablist" aria-label="Módulos Studio Pro">
+          <button type="button" class="pro-tab active" data-tab="retorno">🔁 Controle de Retorno (15–21 dias)</button>
+          <button type="button" class="pro-tab" data-tab="fidelidade">🎁 Cartão Fidelidade &amp; Cupons</button>
+          <button type="button" class="pro-tab" data-tab="cursos">🎓 Cursos &amp; Pré-Inscrição</button>
+        </div>
+
+        <!-- Tab 1: Controle de Retorno -->
+        <div class="pro-pane active" id="tab-retorno">
+          <div class="pro-split">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-tag admin">ALERTA AUTOMÁTICO DE MANUTENÇÃO</span>
+                <h3>Clientes prontas para voltar</h3>
+              </div>
+              <p class="muted-text">O sistema acompanha há quantos dias cada cliente fez o alongamento e avisa o momento exato de mandar o convite de manutenção no WhatsApp.</p>
+              <div class="return-list" id="returnList"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-tag">MENSAGEM PRONTA (1 CLIQUE)</span>
+                <h3>Prévia do Convite de Retorno</h3>
+              </div>
+              <div class="wa-preview">
+                <div class="wa-header">
+                  <span class="wa-dot"></span>
+                  <strong>WhatsApp • Lembrete Inteligente de Manutenção</strong>
+                </div>
+                <div class="wa-bubble" id="returnWaBubble">Clique em "Enviar Convite" em qualquer cliente ao lado para visualizar a mensagem personalizada de retorno.</div>
+              </div>
+              <div class="tip-box">
+                <strong>💡 Argumento de venda:</strong> Trazer de volta quem já é cliente custa zero em anúncios e mantém a agenda cheia toda semana.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Cartão Fidelidade & Cupons -->
+        <div class="pro-pane" id="tab-fidelidade">
+          <div class="pro-split">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-tag">CARTÃO DIGITAL DA CLIENTE</span>
+                <h3>Fidelidade sem papelzinho perdido</h3>
+              </div>
+              <div class="loyalty-card">
+                <div class="loyalty-top">
+                  <div>
+                    <span class="loyalty-kicker">CLUBE VIP • NAIL DESIGNER</span>
+                    <h4>Cartão de Júlia Santos</h4>
+                  </div>
+                  <strong class="loyalty-count" id="loyaltyCount">3 / 5</strong>
+                </div>
+                <div class="stamps-row" id="stampsRow"></div>
+                <p class="loyalty-hint" id="loyaltyHint">Faltam apenas 2 atendimentos para liberar 20% OFF na próxima Nail Art ou Manutenção!</p>
+              </div>
+              <div class="loyalty-actions">
+                <button type="button" class="btn-primary" id="addStampBtn">Registrar Novo Atendimento (+1 Carimbo)</button>
+                <button type="button" class="btn-outline-sm" id="resetStampBtn">Resetar</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-tag admin">CUPONS &amp; INDICAÇÃO</span>
+                <h3>Recompensa automática</h3>
+              </div>
+              <div class="coupon-box" id="couponBox">
+                <span class="coupon-status" id="couponStatus">🔒 Complete 5 carimbos para desbloquear</span>
+                <strong class="coupon-code" id="couponCode">VIP-NAILS20</strong>
+                <p>20% de desconto na próxima manutenção ou Nail Art 3D cortesia.</p>
+              </div>
+              <div class="tip-box">
+                <strong>💡 Argumento de venda:</strong> A cliente prefere voltar sempre na mesma profissional para completar os carimbos e ganhar o benefício.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Cursos & Pré-Inscrição -->
+        <div class="pro-pane" id="tab-cursos">
+          <div class="pro-split">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-tag">VITRINE DE CURSOS</span>
+                <h3>Formação Nail Designer Presencial</h3>
+              </div>
+              <div class="course-stats">
+                <div><span>Turma</span><strong>Presencial • Salvador/BA</strong></div>
+                <div><span>Vagas restantes</span><strong id="courseSpots">4 vagas</strong></div>
+                <div><span>Certificado</span><strong>Incluso + Suporte</strong></div>
+              </div>
+              <div class="step-block">
+                <label class="label">Testar pré-inscrição de aluna</label>
+                <div class="inputs-2">
+                  <input type="text" id="studentName" placeholder="Nome da aluna" value="Carla Mendes" />
+                  <select id="studentLevel" class="select-input">
+                    <option value="Iniciante do zero">Iniciante do zero</option>
+                    <option value="Aperfeiçoamento em Gel">Aperfeiçoamento em Gel</option>
+                    <option value="Nail Art 3D & Postiça">Nail Art 3D &amp; Postiça</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" class="btn-primary btn-full" id="enrollBtn">Simular Pré-Inscrição na Turma →</button>
+              <div class="booking-toast hidden" id="courseToast"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-tag admin">LISTA DE INTERESSADAS (PAINEL)</span>
+                <h3>Alunas pré-inscritas</h3>
+              </div>
+              <div class="agenda-list" id="studentList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All Features Grid -->
+    <section class="section" id="recursos">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">RECURSOS DISPONÍVEIS</span>
+          <h2>Tudo que podemos ativar no <em>seu site</em></h2>
+          <p>Você começa com o essencial e pode ativar módulos avançados conforme o seu estúdio cresce.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feat-card">
+            <span class="feat-icon">🗓️</span>
+            <h3>Agenda Integrada com Google Calendar</h3>
+            <p>Sincronização em tempo real: bloqueou um horário no celular, ele some do site automaticamente — zero conflito de agenda.</p>
+          </article>
+
+          <article class="feat-card">
+            <span class="feat-icon">💸</span>
+            <h3>Sinal via Pix &amp; Política de Cancelamento</h3>
+            <p>A cliente visualiza as regras de atraso/remarcação e gera o Pix do sinal na hora, reduzindo drasticamente as faltas.</p>
+          </article>
+
+          <article class="feat-card">
+            <span class="feat-icon">📲</span>
+            <h3>WhatsApp Organizado (Sem "Oi, tudo bem?")</h3>
+            <p>O botão do site já envia serviço, formato, dia e horário escolhidos — menos tempo digitando, mais tempo atendendo.</p>
+          </article>
+
+          <article class="feat-card">
+            <span class="feat-icon">🔁</span>
+            <h3>Alerta de Manutenção / Retorno</h3>
+            <p>Controle automático de clientes que fizeram alongamento há 15–21 dias para enviar convite de retorno com 1 clique.</p>
+          </article>
+
+          <article class="feat-card">
+            <span class="feat-icon">🎓</span>
+            <h3>Página de Cursos &amp; Inscrição de Alunas</h3>
+            <p>Vitrine exclusiva para quem ministra cursos (como a Andressa), com lista de espera, depoimentos e pré-inscrição.</p>
+          </article>
+
+          <article class="feat-card">
+            <span class="feat-icon">📍</span>
+            <h3>Google Maps &amp; Busca Local em Salvador</h3>
+            <p>Estrutura otimizada para aparecer quando clientes pesquisarem por Nail Designer no Bairro da Paz ou Salvador.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Packages / Tiers -->
+    <section class="section" id="planos">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">FORMATOS DE PROJETO</span>
+          <h2>Escolha o nível ideal para o <em>seu momento</em></h2>
+        </div>
+
+        <div class="tiers-grid">
+          <article class="tier">
+            <span class="tier-label">ESSENCIAL</span>
+            <h3>Site Vitrine + WhatsApp</h3>
+            <p class="tier-desc">Perfeito para sair do amadorismo e transformar visitas do Instagram em clientes.</p>
+            <ul>
+              <li>Design exclusivo com a sua identidade</li>
+              <li>Catálogo de serviços e galeria de fotos</li>
+              <li>Botão inteligente de agendamento no WhatsApp</li>
+              <li>Link profissional para a bio do Instagram</li>
+            </ul>
+            <a href="../index.html" class="tier-cta">Ver os 3 Modelos Prontos →</a>
+          </article>
+
+          <article class="tier featured">
+            <span class="tier-badge">Mais procurado</span>
+            <span class="tier-label">PROFISSIONAL</span>
+            <h3>Site + Agendamento Integrado</h3>
+            <p class="tier-desc">Para quem quer agenda rodando no automático e menos tempo preso respondendo DM.</p>
+            <ul>
+              <li>Tudo do plano Essencial</li>
+              <li>Calendário online com horários disponíveis</li>
+              <li>Confirmação e lembrete de horário no WhatsApp</li>
+              <li>Reserva com sinal Pix e regras do estúdio</li>
+              <li>Painel simples para gerenciar pelo celular</li>
+            </ul>
+            <a href="#simulador" class="tier-cta primary">Testar Agenda + Pix Ao Vivo →</a>
+          </article>
+
+          <article class="tier">
+            <span class="tier-label">STUDIO PRO</span>
+            <h3>Agenda + Cursos &amp; Fidelidade</h3>
+            <p class="tier-desc">Ideal para profissionais com alta demanda, equipe ou venda de cursos presenciais.</p>
+            <ul>
+              <li>Tudo do plano Profissional</li>
+              <li>Página dedicada de Cursos &amp; pré-inscrição</li>
+              <li>Controle de retorno / manutenção de clientes</li>
+              <li>Cartão fidelidade digital &amp; cupons</li>
+            </ul>
+            <a href="#studio-pro-demos" class="tier-cta">Testar Retorno, Fidelidade e Cursos →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>NFCS Dev</strong> — Demonstração interativa de funcionalidades para Nail Designers</span>
+      <div class="footer-links">
+        <a href="../emili-gleice/index.html">Emili Gleice</a>
+        <a href="../andressa-conceicao/index.html">Andressa Conceição</a>
+        <a href="../hanni-beauty/index.html">Hanni Beauty</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

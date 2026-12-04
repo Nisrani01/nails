@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfólio Demonstrativo — Sites para Nail Designers | NFCS Dev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #15151a;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f5f2ec;
+      --muted: #a6a19b;
+      --gold: #d4af6a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(200, 29, 58, 0.14), transparent 38%),
+        radial-gradient(circle at 80% 15%, rgba(212, 175, 106, 0.14), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 3.5rem 1.25rem 4rem;
+    }
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3.5rem;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.74rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+      font-weight: 700;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.08;
+      margin-bottom: 1rem;
+    }
+    h1 em { color: var(--gold); font-style: italic; }
+    header p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.65;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(212, 175, 106, 0.45);
+    }
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+    }
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .style-tag {
+      position: absolute;
+      top: 0.9rem;
+      left: 0.9rem;
+      background: rgba(12, 12, 15, 0.84);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.38rem 0.78rem;
+      border-radius: 999px;
+    }
+    .body {
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+    }
+    .handle {
+      font-size: 0.78rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .body h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      line-height: 1.1;
+    }
+    .body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .swatches {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.25rem;
+    }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .actions {
+      margin-top: auto;
+      padding-top: 1rem;
+    }
+    .btn {
+      display: inline-flex;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+      padding: 0.85rem 1.2rem;
+      border-radius: 12px;
+      background: #f5f2ec;
+      color: #111;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.2s ease;
+    }
+    .btn:hover { background: var(--gold); }
+    footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="kicker">NFCS DEV • PORTFÓLIO DE PROSPECÇÃO</span>
+      <h1>3 Conceitos de Sites para <em>Nail Designers</em></h1>
+      <p>
+        Cada página inicial foi desenhada sob medida para a identidade, os serviços e o posicionamento de uma profissional de Salvador–BA, com 3 direções visuais distintas.
+      </p>
+      <div style="margin-top: 1.5rem;">
+        <a href="funcionalidades/index.html" style="display:inline-flex;align-items:center;gap:0.5rem;background:linear-gradient(135deg,#d4af6a,#b98f46);color:#111;padding:0.85rem 1.6rem;border-radius:999px;font-weight:700;font-size:0.9rem;text-decoration:none;box-shadow:0 12px 30px rgba(212,175,106,0.22);">
+          🗓️ Testar Agendamento Integrado &amp; Ver Funcionalidades →
+        </a>
+      </div>
+    </header>
+
+    <main class="grid">
+      <article class="card">
+        <div class="thumb">
+          <img src="emili-gleice/assets/hero-nail-art.jpg" alt="Conceito Emili Gleice" />
+          <span class="style-tag">Artístico &amp; Editorial Moderno</span>
+        </div>
+        <div class="body">
+          <span class="handle">@e.gleicee_nail • Bairro da Paz</span>
+          <h2>Emili Gleice</h2>
+          <p>
+            Visual ousado de alto contraste em preto, marfim e vermelho cereja. Foco em <strong>Postiça Realista</strong>, <strong>Nail Art 3D</strong>, galeria filtrável e selo de <strong>garantia de durabilidade</strong>.
+          </p>
+          <div class="swatches" aria-label="Paleta">
+            <span class="swatch" style="background:#0d0d10"></span>
+            <span class="swatch" style="background:#c81d3a"></span>
+            <span class="swatch" style="background:#d4af6a"></span>
+            <span class="swatch" style="background:#f6f1e9"></span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="emili-gleice/index.html">Abrir Conceito Emili →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="andressa-conceicao/assets/hero-boutique.jpg" alt="Conceito Andressa Conceição" />
+          <span class="style-tag">Feminino &amp; Boutique Studio</span>
+        </div>
+        <div class="body">
+          <span class="handle">@andressanaiilsdesigner • Salvador</span>
+          <h2>Andressa Conceição</h2>
+          <p>
+            Estética acolhedora em creme, rosa blush e detalhe neon inspirado no studio. Destaque para <strong>Alongamentos</strong>, seção dedicada de <strong>Cursos</strong>, <strong>Feedbacks</strong> e WhatsApp direto.
+          </p>
+          <div class="swatches" aria-label="Paleta">
+            <span class="swatch" style="background:#fffbf8"></span>
+            <span class="swatch" style="background:#fbe9ef"></span>
+            <span class="swatch" style="background:#df4e88"></span>
+            <span class="swatch" style="background:#2e1c24"></span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="andressa-conceicao/index.html">Abrir Conceito Andressa →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="thumb">
+          <img src="hanni-beauty/assets/hero-luxury.jpg" alt="Conceito Hanni Beauty" />
+          <span class="style-tag">Luxuoso &amp; Editorial Sofisticado</span>
+        </div>
+        <div class="body">
+          <span class="handle">@hann1.beauty_ • Bairro da Paz</span>
+          <h2>Hanni Beauty</h2>
+          <p>
+            Minimalismo de alto padrão com monograma <strong>HB</strong>, preto absoluto, champagne e dourado. Foco em <strong>Gel</strong>, <strong>Postiça</strong>, <strong>Sobrancelhas</strong> e protocolo de <strong>Processo &amp; Retorno</strong>.
+          </p>
+          <div class="swatches" aria-label="Paleta">
+            <span class="swatch" style="background:#0a0a0b"></span>
+            <span class="swatch" style="background:#c5a467"></span>
+            <span class="swatch" style="background:#ece4d7"></span>
+            <span class="swatch" style="background:#f6f3ee"></span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="hanni-beauty/index.html">Abrir Conceito Hanni →</a>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Desenvolvido como portfólio demonstrativo • Todos os 3 projetos funcionam de forma independente em suas pastas.
+    </footer>
+  </div>
+</body>
+</html>
