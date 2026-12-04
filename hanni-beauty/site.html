@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanni Beauty | Alongamentos em Unhas &amp; Sobrancelhas — Salvador, BA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../shared/site-themes.css" />
+</head>
+<body class="theme-luxuoso">
+  <div class="switcher-bar">
+    <div class="switcher-inner">
+      <a href="./index.html" class="switcher-back">← 3 Estilos de Hanni Beauty</a>
+      <div class="style-pills" role="tablist" aria-label="Trocar estilo visual">
+        <button type="button" class="style-pill" data-theme="luxuoso">◇ Luxuoso</button>
+        <button type="button" class="style-pill" data-theme="artistico">✦ Artístico</button>
+        <button type="button" class="style-pill" data-theme="boutique">✿ Boutique</button>
+      </div>
+      <a href="../funcionalidades/index.html" class="switcher-func">🗓️ Ver Agendamento &amp; Recursos →</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="topo">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand">
+        <span class="monogram" id="monogram">HB</span>
+        <span>
+          <span class="brand-name" id="brandName"></span>
+          <span class="brand-sub" id="brandSub"></span>
+        </span>
+      </a>
+      <nav class="nav-links">
+        <a href="#servicos">Menu</a>
+        <a href="#galeria">Editorial</a>
+        <a href="#diferenciais">Processo &amp; Retorno</a>
+        <a href="#agendar">Agendar</a>
+      </nav>
+      <a id="headerCta" href="#agendar" class="btn-primary">Agendar Atendimento</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" id="heroEyebrow"></div>
+          <h1 id="heroHeadline"></h1>
+          <p class="hero-lead" id="heroLead"></p>
+          <div class="hero-actions">
+            <a href="#agendar" class="btn-primary btn-lg">Reservar Horário</a>
+            <a href="#galeria" class="btn-outline btn-lg">Ver Trabalhos Reais</a>
+          </div>
+          <div class="metrics" id="heroMetrics"></div>
+        </div>
+        <div class="hero-frame">
+          <img id="heroImg" src="" alt="" />
+          <div class="floating-badge">
+            <small id="heroBadgeKicker"></small>
+            <strong id="heroBadgeTitle"></strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="servicos">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">MENU DO ATELIÊ</span>
+          <h2>Elegância em cada <em>detalhe</em></h2>
+          <p>Clique no serviço desejado para iniciar seu atendimento diretamente no WhatsApp oficial.</p>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">PORTFÓLIO REAL</span>
+          <h2>Unhas &amp; Sobrancelhas em <em>harmonia</em></h2>
+          <p>Trabalhos reais da Hanni Beauty — técnica minuciosa, sofisticação e retenção impecável.</p>
+        </div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="diferenciais">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" id="pillarsKicker"></span>
+          <h2 id="pillarsTitle"></h2>
+        </div>
+        <div class="pillars-grid" id="pillarsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="agendar">
+      <div class="container booking-grid">
+        <div>
+          <span class="kicker">CONCIERGE WHATSAPP</span>
+          <h2 id="bookingTitle"></h2>
+          <p class="hero-lead" id="bookingLead" style="margin-top:0.85rem;"></p>
+          <div class="booking-meta" id="bookingMeta"></div>
+        </div>
+        <div class="booking-card">
+          <h3>Reserve seu momento</h3>
+          <label class="field">
+            <span>Serviço desejado</span>
+            <select id="bookingService"></select>
+          </label>
+          <label class="field">
+            <span>Seu nome</span>
+            <input type="text" id="bookingName" placeholder="Ex.: Camila" />
+          </label>
+          <a id="bookingSubmit" href="#" target="_blank" rel="noopener" class="btn-primary btn-lg btn-full"></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footerBrand"></span>
+      <span>Proposta exclusiva criada por <strong>NFCS Dev</strong> • <a href="./index.html">Ver os 3 Estilos</a></span>
+    </div>
+  </footer>
+
+  <script>
+    window.CLIENT_CONFIG = {
+      defaultTheme: 'luxuoso',
+      monogram: 'HB',
+      name: 'Hanni Beauty',
+      shortName: 'Hanni',
+      role: 'Unhas & Sobrancelhas',
+      handle: '@hann1.beauty_',
+      instagramUrl: 'https://www.instagram.com/hann1.beauty_',
+      whatsapp: '5571996728300',
+      location: 'Salvador, BA',
+      headlineHtml: 'Beleza com <em>sofisticação</em> e cuidado.',
+      leadHtml: '<strong>Alongamento em Gel</strong>, <strong>Postiça Realista</strong> e <strong>Design de Sobrancelhas</strong> executados com propósito, técnica apurada e acabamento impecável.',
+      badgeKicker: 'HB • HANNI BEAUTY',
+      badgeTitle: 'Gel • Postiça • Sobrancelhas',
+      metrics: [
+        { value: '580+', label: 'Publicações de trabalhos' },
+        { value: '2.2k+', label: 'Comunidade no Instagram' },
+        { value: 'HB', label: 'Atendimento exclusivo' }
+      ],
+      services: [
+        { title: 'Alongamento em Gel', desc: 'Estrutura fina, curvatura natural e acabamento de luxo com excelente retenção até o retorno.' },
+        { title: 'Postiça Realista', desc: 'Praticidade com estética de alongamento profissional, acabamento limpo e brilho duradouro.' },
+        { title: 'Design de Sobrancelhas', desc: 'Alinhamento personalizado que respeita o formato do rosto e realça o olhar com naturalidade.' }
+      ],
+      photos: [
+        { src: 'assets/hero-luxury.jpg', alt: 'Alongamento em gel nude com borboleta 3D e linhas cromadas', tag: 'ALONGAMENTO EM GEL', title: 'Gel Nude & Borboleta 3D' },
+        { src: 'assets/gel-manutencao.jpg', alt: 'Unhas em gel com borboleta 3D cromada e brilho holográfico', tag: 'NAILS SIGNATURE', title: 'Cromado & Brilho Fino' },
+        { src: 'assets/sobrancelhas-design.jpg', alt: 'Design de sobrancelhas alinhado e natural — Hanni Beauty', tag: 'BROW DESIGN', title: 'Sobrancelhas em Harmonia' }
+      ],
+      pillarsKicker: 'PROCESSO & RETORNO',
+      pillarsTitleHtml: 'Qualidade comprovada <em>semanas depois</em>',
+      pillars: [
+        { title: 'Diagnóstico & Preparo', desc: 'Avaliação cuidadosa da lâmina natural ou dos fios para escolher a técnica mais saudável.' },
+        { title: 'Execução Minuciosa', desc: 'Ambiente higienizado, produtos de alta performance e acabamento refinado em cada detalhe.' },
+        { title: 'Retorno & Manutenção', desc: 'Protocolo pensado para manter suas unhas intactas e elegantes de uma visita à outra.' }
+      ],
+      bookingTitleHtml: 'Agende seu atendimento na <em>Hanni Beauty</em>',
+      bookingLead: 'Escolha o serviço desejado para enviar sua solicitação diretamente no WhatsApp oficial da Hanni.'
+    };
+  </script>
+  <script src="../shared/site-engine.js"></script>
+</body>
+</html>
